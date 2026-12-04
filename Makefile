@@ -23,6 +23,8 @@ OBJ = boot.o \
       arch/x86/pic.o \
       drivers/keyboard/keyboard.o \
       drivers/video/vga.o \
+      kernel/events/event.o \
+      kernel/events/event_queue.o \
       kernel/main.o
 
 DEPS = $(OBJ:.o=.d)

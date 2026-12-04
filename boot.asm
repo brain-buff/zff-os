@@ -8,8 +8,6 @@ CHECKSUM= -(MAGIC+FLAGS)
 
 section 'multiboot'
 align 4
-; align - выравнивает некст переменные так,
-; чтобы их адресс был кратен 4, чтобы загрузчик их считал
   dd MAGIC
   dd FLAGS
   dd CHECKSUM
@@ -43,9 +41,9 @@ _start:
 
 section '.bss' writeable align 16
 gdt_start:
-  dq 0                        ; 0x00: нулевой
+  dq 0
 
-  dw 0xFFFF, 0x0000           ; 0x08: код, base 0, limit 4 ГБ
+  dw 0xFFFF, 0x0000
   db 0x00, 10011010b, 11001111b, 0x00
 
   dw 0xFFFF, 0x0000           ; 0x10: данные, base 0, limit 4 ГБ
@@ -57,7 +55,5 @@ gdt_descriptor:
   dd gdt_start
 
 stack_bottom:
-; эти метки простые числа, которые линковщик
-; высчитает на лету и будет подставлять вместо них конкретные адресс
   rb 16384
 stack_top:

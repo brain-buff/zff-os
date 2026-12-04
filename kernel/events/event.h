@@ -39,5 +39,6 @@ void event_bus_init(void);
 int subscribe(subscription_t *s);
 int unsubscribe(subscription_t *s);
 void event_emit(event_t *ev);
+void event_dispatch(event_t *ev);
 
 #endif

@@ -7,7 +7,6 @@ typedef enum {
     KEY_H   = 35
 } KEYCODE;
 
-typedef void (*key_handler_t)(unsigned char scan_code);
 
 void kbd_handler_c(void);
 void handle_key(unsigned char scancode);

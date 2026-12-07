@@ -3,7 +3,7 @@ use32
 
 ; --- multiboot ---
 MAGIC = 0x1BADB002
-FLAGS = 0x00
+FLAGS = 0x03
 CHECKSUM= -(MAGIC+FLAGS)
 
 section 'multiboot'
@@ -32,6 +32,8 @@ _start:
 
     mov esp, stack_top ; stack
 
+    push ebx
+    push eax
     call kernel_main
 .hang:
     cli

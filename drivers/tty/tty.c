@@ -12,7 +12,7 @@ typedef struct {
 
 static input_buff pub_buff = {0}; // TODO: fiiiix static shit
 
-//void init_input_buff(input_buff *ib) {
+// void init_input_buff(input_buff *ib) {
 void init_input_buff() {
   input_buff empty = {0};
   pub_buff = empty;
@@ -92,7 +92,7 @@ void add_c(unsigned char c, input_buff *ib) {
 void handle_default(unsigned char key) {
   unsigned char a_key = to_ascii(key);
   add_c(a_key, &pub_buff);
- }
+}
 
 key_handler_t bit_combo_table[8] = {
     [0] = handle_default,
@@ -108,6 +108,7 @@ void tty_on_keyboard(event_t *ev) {
   switch (rkey) {
   case 29:
     is_released ? (modif &= ~1) : (modif |= 1);
+
     break;
   case 16 ... 25:
   case 30 ... 38:
@@ -130,8 +131,6 @@ void tty_init(void) {
   init_input_buff(); // TODO fix this function (static shit)
   subscribe(&kbd_sub);
 }
-
-
 
 void m_left(input_buff *ib) {
   if (ib->pc == 0) {
@@ -162,15 +161,11 @@ void print_state(const input_buff *ib) {
   }
 }
 
-void draw_buff(int start_x, int y) {
+void draw_buff(int start_x, int y, unsigned int idfk) {
   input_buff s;
   init_input_buff();
 
-  add_c('h', &s);
-  add_c('e', &s);
-  add_c('l', &s);
-  add_c('l', &s);
-  add_c(' ', &s);
+  add_c(idfk, &s);
 
   add_c('h', &s);
   add_c('e', &s);
@@ -194,4 +189,3 @@ void draw_buff(int start_x, int y) {
     cur_x++;
   }
 }
-

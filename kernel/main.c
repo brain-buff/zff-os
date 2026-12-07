@@ -1,12 +1,21 @@
 #include "../arch/x86/idt.h"
 #include "../arch/x86/io.h"
 #include "../arch/x86/pic.h"
-#include "../drivers/video/vga.h"
 #include "../drivers/tty/tty.c"
+#include "../drivers/video/vga.h"
 #include "events/event.h"
 #include "events/event_queue.h"
+#include "mm/pmm.h"
 
-void kernel_main(void) {
+#define MAGIC 0x2BADB002
+
+void kernel_main(unsigned int magic, multiboot_info_t *mbi) {
+  if (magic != MAGIC) {
+    // idfk;
+  }
+
+  pmm_init(mbi); // set static mbi
+
   clear();
 
   idt_init();

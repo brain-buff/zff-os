@@ -26,6 +26,7 @@ OBJ = boot.o \
       kernel/events/event.o \
       kernel/events/event_queue.o \
       kernel/mm/pmm.o \
+      kernel/mm/kmalloc.o \
       kernel/main.o
 
 DEPS = $(OBJ:.o=.d)

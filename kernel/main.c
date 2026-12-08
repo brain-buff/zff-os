@@ -5,7 +5,9 @@
 #include "../drivers/video/vga.h"
 #include "events/event.h"
 #include "events/event_queue.h"
+#include "mm/kmalloc.h"
 #include "mm/pmm.h"
+#include <stddef.h>
 
 #define MAGIC 0x2BADB002
 
@@ -13,7 +15,6 @@ void kernel_main(unsigned int magic, multiboot_info_t *mbi) {
   if (magic != MAGIC) {
     // idfk;
   }
-
   clear();
 
   idt_init();
@@ -24,16 +25,16 @@ void kernel_main(unsigned int magic, multiboot_info_t *mbi) {
 
   event_bus_init();
   event_queue_init();
+
   tty_init();
 
+  // memory managers init
   pmm_init(mbi); // set static mbi
+  void *m = mem_allocator_init();
 
-  /* for test memory page allocation:
-    for (int i = 0; i < 10; ++i) {
-      unsigned int addr = (unsigned int)find_free_mpage();
-      draw_buff(1, 1 + i, addr);
-    }
-    */
+  if (m == NULL) {
+    // TODO: write logic to check NULL error
+  }
 
   __asm__ volatile("sti");
 

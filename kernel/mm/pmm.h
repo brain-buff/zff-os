@@ -21,3 +21,4 @@ typedef struct {
 
 void pmm_init(multiboot_info_t *mbi_);
 void *find_free_mpage();
+int free_mpage(unsigned int page_addr);

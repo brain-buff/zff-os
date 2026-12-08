@@ -25,6 +25,7 @@ OBJ = boot.o \
       drivers/video/vga.o \
       kernel/events/event.o \
       kernel/events/event_queue.o \
+      kernel/mm/pmm.o \
       kernel/main.o
 
 DEPS = $(OBJ:.o=.d)

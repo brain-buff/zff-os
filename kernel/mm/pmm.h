@@ -20,3 +20,4 @@ typedef struct {
 } __attribute__((packed)) mmap_entry_t;
 
 void pmm_init(multiboot_info_t *mbi_);
+void *find_free_mpage();

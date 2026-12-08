@@ -14,8 +14,6 @@ void kernel_main(unsigned int magic, multiboot_info_t *mbi) {
     // idfk;
   }
 
-  pmm_init(mbi); // set static mbi
-
   clear();
 
   idt_init();
@@ -27,6 +25,15 @@ void kernel_main(unsigned int magic, multiboot_info_t *mbi) {
   event_bus_init();
   event_queue_init();
   tty_init();
+
+  pmm_init(mbi); // set static mbi
+
+  /* for test memory page allocation:
+    for (int i = 0; i < 10; ++i) {
+      unsigned int addr = (unsigned int)find_free_mpage();
+      draw_buff(1, 1 + i, addr);
+    }
+    */
 
   __asm__ volatile("sti");
 

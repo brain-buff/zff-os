@@ -161,31 +161,11 @@ void print_state(const input_buff *ib) {
   }
 }
 
-void draw_buff(int start_x, int y, unsigned int idfk) {
-  input_buff s;
-  init_input_buff();
+void draw_buff(int start_x, int y, unsigned int addr) {
+  const char hex[] = "0123456789ABCDEF";
 
-  add_c(idfk, &s);
-
-  add_c('h', &s);
-  add_c('e', &s);
-  add_c('l', &s);
-  add_c('l', &s);
-  add_c('o', &s);
-
-  for (int i = 0; i < 5; i++) {
-    m_left(&s);
-  }
-
-  int cur_x = start_x;
-
-  for (int i = 0; i < s.pc; i++) {
-    print_c(s.buff[i], 2, cur_x, y);
-    cur_x++;
-  }
-
-  for (int i = s.pe + 1; i < BUFF_SIZE; i++) {
-    print_c(s.buff[i], 2, cur_x, y);
-    cur_x++;
+  for (int i = 7; i >= 0; i--) {
+    unsigned int digit = (addr >> (i * 4)) & 0xF;
+    print_c(hex[digit], 2, start_x++, y);
   }
 }
